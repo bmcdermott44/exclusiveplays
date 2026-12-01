@@ -10,6 +10,7 @@ import Image from "next/image";
 // entire pitch and they must never be rounded in his favour or quietly left stale.
 
 import { getRecord, RECORD_STATIC_EXPORT as RECORD_STATIC } from "../lib/record";
+import { CONTACT_EMAIL } from "../components/LegalPage";
 import { getSite, getPackages, getPosts, prettyDate } from "../lib/content";
 
 /**
@@ -41,6 +42,9 @@ export default async function Home() {
 
   const CHECKOUT = SITE.whopCheckout || "#pricing";
   const CHECKOUT_IS_LIVE = Boolean(SITE.whopCheckout);
+  // No price yet (blank or "$TBD"): the Join section asks people to email instead of showing a placeholder.
+  const PRICE_SET = Boolean(SITE.price) && !/tbd/i.test(SITE.price);
+  const ASK = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Joining Exclusive Plays")}`;
   // An external checkout opens in a new tab so the reader does not lose the page they were sold on.
   const checkoutLinkProps = CHECKOUT_IS_LIVE
     ? { target: "_blank" as const, rel: "noopener noreferrer" }
@@ -212,24 +216,40 @@ export default async function Home() {
           {SITE.pricingNote}
         </p>
 
-        <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-16">
-          <div>
-            <div className="display tnum text-6xl" style={{ color: "var(--gold)" }}>
-              {SITE.price}
+        {PRICE_SET || CHECKOUT_IS_LIVE ? (
+          <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-16">
+            <div>
+              <div className="display tnum text-6xl" style={{ color: "var(--gold)" }}>
+                {SITE.price}
+              </div>
+              <div className="mt-2 text-sm uppercase tracking-widest" style={{ color: "var(--muted)" }}>
+                {SITE.priceLabel}
+              </div>
             </div>
-            <div className="mt-2 text-sm uppercase tracking-widest" style={{ color: "var(--muted)" }}>
-              {SITE.priceLabel}
-            </div>
+            <a
+              href={CHECKOUT}
+              {...checkoutLinkProps}
+              className="inline-block rounded-full px-8 py-4 text-center text-base font-bold text-[var(--ink)] transition hover:brightness-110"
+              style={{ background: "var(--gold)" }}
+            >
+              Start now
+            </a>
           </div>
-          <a
-            href={CHECKOUT}
-          {...checkoutLinkProps}
-            className="inline-block rounded-full px-8 py-4 text-center text-base font-bold text-[var(--ink)] transition hover:brightness-110"
-            style={{ background: "var(--gold)" }}
-          >
-            Start now
-          </a>
-        </div>
+        ) : (
+          <div className="mt-10">
+            <p className="max-w-xl text-lg leading-relaxed">
+              Email me and I will send you the price and how to get started.
+            </p>
+            <a
+              href={ASK}
+              className="mt-6 inline-block rounded-full px-8 py-4 text-center text-base font-bold text-[var(--ink)] transition hover:brightness-110"
+              style={{ background: "var(--gold)" }}
+            >
+              Email me about joining
+            </a>
+            <p className="mt-4 text-sm" style={{ color: "var(--muted)" }}>{CONTACT_EMAIL}</p>
+          </div>
+        )}
       </section>
 
       {/* ── Legal ───────────────────────────────────────────────── */}

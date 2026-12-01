@@ -10,7 +10,7 @@ import Link from "next/link";
  * payment button and no policies as a likely throwaway, which is what got the site flagged.
  * And a buyer deciding whether to trust a stranger with money reads them.
  */
-export const CONTACT_EMAIL = "TBD@exclusiveplays.com"; // TODO: Bret's real business address
+export const CONTACT_EMAIL = "bretmcdermott@yahoo.com"; // Bret's own inbox (domain has no mail set up)
 
 export default function LegalPage({
   title, updated, children,
