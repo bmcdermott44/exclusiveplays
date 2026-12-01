@@ -86,11 +86,18 @@ export default async function Home() {
         <h1 className="display mt-5 text-5xl leading-[1.05] sm:text-7xl">
           {SITE.headlineBefore}
           <br />
-          {SITE.headlineAfter}{" "}
-          <span style={{ color: "var(--gold)" }} className="tnum">
-            {RECORD.units.replace("+", "")} units
-          </span>
-          .
+          {RECORD.units.startsWith("+") && Number(RECORD.units) > 0 ? (
+            <>
+              {SITE.headlineAfter}{" "}
+              <span style={{ color: "var(--gold)" }} className="tnum">
+                {RECORD.units.replace("+", "")} units
+              </span>
+              .
+            </>
+          ) : (
+            // Units at or below zero: "I'm up -3 units" would be false, so drop the figure.
+            <>and every one of them is on the record.</>
+          )}
         </h1>
 
         <p className="mt-7 max-w-2xl text-lg leading-relaxed" style={{ color: "var(--muted)" }}>
