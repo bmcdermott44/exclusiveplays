@@ -87,7 +87,7 @@ export default async function Home() {
           {SITE.kicker}
         </p>
 
-        <h1 className="display mt-5 text-5xl leading-[1.05] sm:text-7xl">
+        <h1 className="display mt-5 text-5xl leading-[1.05] sm:text-7xl" style={{ textWrap: "balance" }}>
           {SITE.headlineBefore}
           <br />
           {RECORD.units.startsWith("+") && Number(RECORD.units) > 0 ? (
@@ -106,7 +106,7 @@ export default async function Home() {
 
         <p className="mt-7 max-w-2xl text-lg leading-relaxed" style={{ color: "var(--muted)" }}>
           {SITE.intro}{" "}
-          <span className="text-[var(--paper)]">{RECORD.picks} graded bets</span> that has returned{" "}
+          <span className="text-[var(--paper)]">{RECORD.picks} graded bets</span>, that has returned{" "}
           <span className="text-[var(--paper)]">{RECORD.roi}</span>.
         </p>
 
